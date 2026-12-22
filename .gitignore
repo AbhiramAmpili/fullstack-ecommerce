@@ -1,2 +1,15 @@
-node_modules
-.DS_Store
+# Dependencies
+node_modules/
+dist/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Unrelated course files
+/chatbot-project/
+/old-projects/
+/1-links.md
+/2-troubleshooting.md
+/README.md
