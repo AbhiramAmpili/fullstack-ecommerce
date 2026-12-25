@@ -14,10 +14,8 @@ import { Product } from './models/Product.js';
 import { DeliveryOption } from './models/DeliveryOption.js';
 import { CartItem } from './models/CartItem.js';
 import { Order } from './models/Order.js';
-import { defaultProducts } from './defaultData/defaultProducts.js';
 import { defaultDeliveryOptions } from './defaultData/defaultDeliveryOptions.js';
-import { defaultCart } from './defaultData/defaultCart.js';
-import { defaultOrders } from './defaultData/defaultOrders.js';
+
 import fs from 'fs';
 
 const app = express();
@@ -100,10 +98,7 @@ if (productCount === 0) {
     updatedAt: new Date(timestamp + index)
   }));
 
-  await Product.bulkCreate(productsWithTimestamps);
-  await DeliveryOption.bulkCreate(deliveryOptionsWithTimestamps);
-  await CartItem.bulkCreate(cartItemsWithTimestamps);
-  await Order.bulkCreate(ordersWithTimestamps);
+await DeliveryOption.bulkCreate(deliveryOptionsWithTimestamps);
 
   console.log('Default data added to the database.');
 }
