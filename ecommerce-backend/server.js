@@ -67,42 +67,27 @@ app.use((err, req, res, next) => {
 });
 /* eslint-enable no-unused-vars */
 
-// Sync database and load default data if none exist
+// Initialize database
 await sequelize.sync();
 
-const productCount = await Product.count();
-if (productCount === 0) {
+// Initialize delivery options if none exist
+const deliveryOptionCount = await DeliveryOption.count();
+
+if (deliveryOptionCount === 0) {
   const timestamp = Date.now();
 
-  const productsWithTimestamps = defaultProducts.map((product, index) => ({
-    ...product,
-    createdAt: new Date(timestamp + index),
-    updatedAt: new Date(timestamp + index)
-  }));
+  const deliveryOptionsWithTimestamps = defaultDeliveryOptions.map(
+    (option, index) => ({
+      ...option,
+      createdAt: new Date(timestamp + index),
+      updatedAt: new Date(timestamp + index)
+    })
+  );
 
-  const deliveryOptionsWithTimestamps = defaultDeliveryOptions.map((option, index) => ({
-    ...option,
-    createdAt: new Date(timestamp + index),
-    updatedAt: new Date(timestamp + index)
-  }));
+  await DeliveryOption.bulkCreate(deliveryOptionsWithTimestamps);
 
-  const cartItemsWithTimestamps = defaultCart.map((item, index) => ({
-    ...item,
-    createdAt: new Date(timestamp + index),
-    updatedAt: new Date(timestamp + index)
-  }));
-
-  const ordersWithTimestamps = defaultOrders.map((order, index) => ({
-    ...order,
-    createdAt: new Date(timestamp + index),
-    updatedAt: new Date(timestamp + index)
-  }));
-
-await DeliveryOption.bulkCreate(deliveryOptionsWithTimestamps);
-
-  console.log('Default data added to the database.');
+  console.log('Default delivery options added.');
 }
-
 // Start server
 // Synchronize external product catalog
 await syncFakeStoreProducts();
