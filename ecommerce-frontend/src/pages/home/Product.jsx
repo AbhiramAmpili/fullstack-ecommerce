@@ -17,10 +17,20 @@ export function Product({ product, loadCart }) {
     const quantitySelected = Number(event.target.value);
     setQuantity(quantitySelected);
   };
+  // Get the product category
+let category = product.category || "Other";
+
+// Correct the category spelling
+if (category === "jewelery") {
+  category = "Jewelry";
+}
 
   return (
     <div className="product-container"
       data-testid="product-container">
+        <span className="product-category-badge">
+  {category}
+</span>
       <div className="product-image-container">
         <img className="product-image"
           data-testid="product-image"

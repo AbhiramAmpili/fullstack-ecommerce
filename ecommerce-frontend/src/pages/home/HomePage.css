@@ -155,3 +155,367 @@
   height: 34px;
   margin-top: 1px;
 }
+
+
+/* =====================================
+   CATALOG TOOLBAR & CATEGORY FILTERS
+===================================== */
+
+.catalog-toolbar {
+  padding: 30px 32px 20px;
+  background: #f7faf8;
+  border-bottom: 1px solid #e1e9e4;
+}
+
+.catalog-heading h1 {
+  font-size: 30px;
+  font-weight: 700;
+  color: #103e2b;
+  margin: 0 0 8px;
+  letter-spacing: -1px;
+}
+
+.catalog-heading p {
+  color: #6b7280;
+  font-size: 14px;
+  margin: 0;
+}
+
+.category-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+  margin-bottom: 20px;
+}
+
+.category-button {
+  padding: 11px 20px;
+  border: 1px solid #dce5df;
+  border-radius: 50px;
+  background: white;
+  color: #374151;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    border-color 0.25s,
+    transform 0.25s;
+}
+
+.category-button:hover {
+  border-color: #198754;
+  color: #198754;
+  transform: translateY(-2px);
+}
+
+.category-button.active {
+  background: #0b5135;
+  color: white;
+  border-color: #0b5135;
+  box-shadow: 0 4px 12px rgba(11, 81, 53, 0.15);
+}
+
+.catalog-results {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.clear-filters {
+  border: none;
+  background: transparent;
+  color: #198754;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.clear-filters:hover {
+  text-decoration: underline;
+}
+
+/* EMPTY, ERROR AND LOADING STATES */
+
+.catalog-message {
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px;
+}
+
+.catalog-message h2 {
+  font-size: 25px;
+  color: #103e2b;
+  margin: 15px 0 10px;
+}
+
+.catalog-message p {
+  color: #6b7280;
+  margin-bottom: 25px;
+}
+
+.catalog-message button {
+  background: #198754;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.catalog-message button:hover {
+  background: #0b5135;
+}
+
+.empty-search-icon {
+  font-size: 50px;
+}
+
+.catalog-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #e1e9e4;
+  border-top-color: #198754;
+  border-radius: 50%;
+  animation: catalog-spin 0.8s linear infinite;
+}
+
+@keyframes catalog-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+  .catalog-toolbar {
+    padding: 24px 16px 16px;
+  }
+
+  .catalog-heading h1 {
+    font-size: 25px;
+  }
+
+  .category-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 5px 0 10px;
+    scrollbar-width: thin;
+  }
+
+  .category-button {
+    flex-shrink: 0;
+    font-size: 13px;
+    padding: 10px 16px;
+  }
+
+  .catalog-results {
+    font-size: 12px;
+  }
+
+  .catalog-message {
+    min-height: 300px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .category-button {
+    transition: none;
+  }
+
+  .catalog-spinner {
+    animation: none;
+  }
+}
+/* Product grid */
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 25px;
+  background: #f5f7f6;
+}
+
+/* Product card */
+
+.product-container {
+  position: relative;
+  background-color: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 20px;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Card hover animation */
+
+.product-container:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* Category badge */
+
+.product-category-badge {
+  align-self: flex-start;
+  display: inline-block;
+  background-color: #e8f5ed;
+  color: #198754;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: capitalize;
+  margin-bottom: 15px;
+}
+
+/* Product image */
+
+.product-image-container {
+  height: 200px;
+  padding: 15px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.product-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s;
+}
+
+.product-container:hover .product-image {
+  transform: scale(1.07);
+}
+
+/* Product name */
+
+.product-name {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #1f2937;
+}
+
+/* Product price */
+
+.product-price {
+  font-size: 21px;
+  font-weight: bold;
+  color: #0b5135;
+  margin-top: 10px;
+}
+
+/* Quantity dropdown */
+
+.product-quantity-container select {
+  padding: 7px 12px;
+  border: 1px solid #dddddd;
+  border-radius: 7px;
+  background-color: white;
+  cursor: pointer;
+}
+
+/* Add to Cart button */
+
+.add-to-cart-button {
+  background-color: #198754;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.add-to-cart-button:hover {
+  background-color: #0b5135;
+}
+
+/* Mobile responsive design */
+
+@media (max-width: 600px) {
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .product-container {
+    padding: 12px;
+    border-radius: 12px;
+  }
+
+  .product-image-container {
+    height: 140px;
+    padding: 8px;
+  }
+
+  .product-name {
+    font-size: 13px;
+  }
+
+  .product-price {
+    font-size: 17px;
+  }
+
+  .add-to-cart-button {
+    font-size: 12px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .product-container,
+  .product-image {
+    transition: none;
+  }
+
+  .product-container:hover,
+  .product-container:hover .product-image {
+    transform: none;
+  }
+}
+
+/* Responsive product grid */
+
+@media (max-width: 768px) {
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 360px) {
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Prevent horizontal page overflow */
+
+.products-grid > * {
+  min-width: 0;
+}
+
+img {
+  max-width: 100%;
+}

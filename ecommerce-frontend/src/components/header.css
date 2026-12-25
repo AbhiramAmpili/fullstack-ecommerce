@@ -147,3 +147,13 @@
   width: 26px;
   text-align: center;
 }
+
+/* Shopping cart button */
+
+.cart-toggle {
+  background: transparent;
+  border: none;
+  color: white;
+  font-family: inherit;
+  cursor: pointer;
+}
