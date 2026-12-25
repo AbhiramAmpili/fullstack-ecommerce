@@ -1,9 +1,11 @@
 
-import { Product } from "../models/Product.js";
+import { Product } from '../models/Product.js';
+import { readFile } from 'node:fs/promises';
 
-const API_URL = "https://fakestoreapi.com/products";
+const API_URL = 'https://fakestoreapi.com/products';
 
-export async function syncFakeStoreProducts() {
+// Load products from the live API or backup file
+async function loadProducts() {
   try {
     const response = await fetch(API_URL, {
       signal: AbortSignal.timeout(15000)
@@ -16,13 +18,41 @@ export async function syncFakeStoreProducts() {
     const products = await response.json();
 
     if (!Array.isArray(products) || !products.length) {
-      throw new Error("Invalid product data");
+      throw new Error('Invalid product data');
     }
 
+    console.log('Using live FakeStoreAPI products.');
+
+    return products;
+
+  } catch (error) {
+    console.warn('FakeStoreAPI unavailable:', error.message);
+    console.log('Loading backup products...');
+
+    const backupFile = new URL(
+      '../defaultData/fakeStoreProducts.json',
+      import.meta.url
+    );
+
+    const data = await readFile(backupFile, 'utf8');
+    const products = JSON.parse(data.replace(/^\uFEFF/, ''));
+
+    if (!Array.isArray(products) || !products.length) {
+      throw new Error('Invalid backup product data');
+    }
+
+    return products;
+  }
+}
+
+// Synchronize products with the database
+export async function syncFakeStoreProducts() {
+  try {
+    const products = await loadProducts();
+
     for (const item of products) {
-      // Stable UUID for existing database relationships
       const productId =
-        `f0000000-0000-4000-8000-${String(item.id).padStart(12, "0")}`;
+        `f0000000-0000-4000-8000-${String(item.id).padStart(12, '0')}`;
 
       const product = {
         id: productId,
@@ -38,8 +68,8 @@ export async function syncFakeStoreProducts() {
 
         keywords: [
           item.category,
-          item.title.replaceAll(",", " "),
-          "fakestore"
+          item.title.replaceAll(',', ' '),
+          'fakestore'
         ]
       };
 
@@ -54,7 +84,7 @@ export async function syncFakeStoreProducts() {
 
   } catch (error) {
     console.error(
-      "FakeStoreAPI synchronization failed:",
+      'Product synchronization failed:',
       error.message
     );
 
