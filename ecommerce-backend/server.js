@@ -1,3 +1,4 @@
+import { syncFakeStoreProducts } from './services/fakeStoreService.js';
 import express from 'express';
 import cors from 'cors';
 import path from 'path';
@@ -27,6 +28,14 @@ const __dirname = path.dirname(__filename);
 // Middleware
 app.use(cors());
 app.use(express.json());
+
+// Backend health check
+app.get('/health', (req, res) => {
+  res.status(200).json({
+    status: 'ok',
+    message: 'E-commerce backend is running'
+  });
+});
 
 // Serve images from the images folder
 app.use('/images', express.static(path.join(__dirname, 'images')));
@@ -98,6 +107,10 @@ if (productCount === 0) {
 
   console.log('Default data added to the database.');
 }
+
+// Start server
+// Synchronize external product catalog
+await syncFakeStoreProducts();
 
 // Start server
 app.listen(PORT, () => {
